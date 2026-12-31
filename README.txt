@@ -63,3 +63,12 @@ CHECKS DONE ON THIS VERSION
 * standalone/index-single-file.html was rebuilt from this version, for showing without the assets folder.
 * QR code: assets/qr-mojafi-net.webp in the footer, the approved v3 SAFE design, opens https://mojafi.net (checked with two scanners).
 * K-Dog (Gopon Prem, Ek Kamod) has its own row under the nine categories. Combo offers are left out on purpose: offers change.
+
+SHARP LOGO (31 Dec 2026) - waiting for JJ's approval
+  Both logos are made again from the owner's own Illustrator files; the design is unchanged.
+  assets/logo-mojafi-480 / -900 / -1800.webp : header + loading / hero on phones and normal screens / hero on big, high-density screens
+  assets/logo-arabic-600 / -1200.webp        : footer
+  assets/icon-192.png, logo.png (512), favicon.ico : browser tab, phone icon, Google
+  og-image.jpg                               : share picture
+  The hero logo no longer gets 3D scaling (it softened the edges); the stickers around it still move.
+  The master vector files are NOT kept here, because this folder is public.
