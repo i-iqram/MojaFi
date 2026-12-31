@@ -411,8 +411,6 @@ footer{padding-bottom:calc(28px + 0px);}
 .hmrow h4{font-size:1.1rem; margin-bottom:6px;} .hmrow ul{list-style:none; display:grid; gap:6px;} .hmrow li{display:flex; gap:10px; font-size:.97rem;} .hmrow li::before{content:"🤲"; flex:none;}
 
 /* photos */
-.card .art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; transition:transform .5s;}
-.card:hover .art img{transform:scale(1.08);}
 .card.ph .art::before,.card.ph .art::after{display:none;}
 .card.ph .emo{position:absolute; right:8px; bottom:6px; z-index:3; font-size:30px; filter:none; width:48px; height:48px; border-radius:50%; background:var(--paper); border:3px solid var(--navy); display:grid; place-items:center; transform:rotate(8deg);}
 .card.ph:hover .emo{transform:rotate(-8deg) scale(1.1);}
@@ -738,6 +736,81 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
 .skipmain{position:fixed; left:12px; top:-60px; z-index:10000; background:#16114F; color:#fff; padding:10px 16px; border-radius:999px; font-weight:800; transition:top .15s;}
 .skipmain:focus{top:10px; outline:3px solid #E9B530;}
 .mf-off, .mf-off *, .mf-off *::before, .mf-off *::after{animation-play-state:paused !important;}
+/* ===== Dec 31: new food pictures + light 3D (only transform/opacity move, so phones stay smooth) ===== */
+.mgrid{gap:44px 26px; margin-top:64px;}
+.card,.sig,.sau{transform-style:preserve-3d;}
+.card .art{overflow:visible; border:0; box-shadow:none; background:none; height:190px;}
+.card .arch{position:absolute; inset:0; border:4px solid var(--gold); border-radius:50% 50% 18px 18px / 62% 62% 18px 18px; box-shadow:0 0 0 3px var(--navy); overflow:hidden; background:radial-gradient(circle at 50% 78%,rgba(255,255,255,.75),transparent 58%),repeating-conic-gradient(from 0deg at 50% 78%,rgba(255,255,255,.2) 0 9deg,transparent 9deg 18deg),var(--cc);}
+.card.ph .art::before,.card.ph .art::after{display:none;}
+.card::before{z-index:1;}
+.fd{position:absolute; left:50%; bottom:16px; width:var(--fw,96%); margin-left:calc(var(--fw,96%)/-2); z-index:2; pointer-events:none; transform:translate3d(calc(var(--mx,0)*16px),calc(var(--my,0)*10px),46px); transition:transform .25s ease-out;}
+.fd .food{position:relative; width:100%; height:auto; border:0;}
+.fd .gsh{position:absolute; left:8%; right:8%; bottom:-9px; height:26px; border-radius:50%; background:radial-gradient(closest-side,rgba(22,17,79,.62),rgba(22,17,79,0)); }
+.vis .food{animation:foodup 4.6s ease-in-out infinite; animation-delay:var(--fl,0s);} .vis .gsh{animation:foodsh 4.6s ease-in-out infinite; animation-delay:var(--fl,0s);}
+@keyframes foodup{50%{transform:translateY(-9px) rotate(.8deg);}}
+@keyframes foodsh{50%{transform:scale(.84); opacity:.6;}}
+.card.ph .emo{z-index:4; right:4px; bottom:4px; width:42px; height:42px; font-size:25px;}
+.card .num{z-index:4; left:6px; bottom:6px;}
+.card .cat{margin-top:4px;}
+/* arriving on scroll: the card stands up, then the food lands on it */
+.js .rv{transform:perspective(1000px) translateY(46px) rotateX(-13deg) scale(.97);}
+.js .rv.in{transform:none;}
+.js .rv.pop{transform:perspective(900px) translateY(30px) scale(.8) rotateX(-24deg) rotate(-4deg);} .js .rv.pop.in{transform:none;}
+.js .card.rv,.js .sig.rv,.js .sau.rv{transform:perspective(1000px) translateY(70px) rotateX(-26deg) scale(.92); transform-origin:50% 100%;}
+.js .card.rv.in,.js .sig.rv.in,.js .sau.rv.in{transform:none;}
+.js .rv .fd{scale:.55; opacity:0; transition:transform .25s ease-out, scale .65s cubic-bezier(.2,1.5,.4,1) calc(var(--d,0s) + .22s), opacity .3s ease calc(var(--d,0s) + .22s);}
+.js .rv.in .fd{scale:1; opacity:1;}
+.tilting{transition:transform .14s ease-out, box-shadow .2s !important;}
+/* signature items */
+.mh{font-family:'Lalezar','Baloo Da 2',sans-serif; font-weight:400; font-size:clamp(1.7rem,4.2vw,2.5rem); line-height:1.15; color:var(--yellow); margin-top:58px; display:flex; align-items:center; gap:16px;}
+.mh::after{content:""; flex:1; height:5px; border-radius:9px; background:repeating-linear-gradient(90deg,var(--gold) 0 22px,transparent 22px 32px,var(--pink) 32px 42px,transparent 42px 52px);}
+.sigs{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:72px;}
+.sig{position:relative; color:var(--navy); background:var(--paper); border:5px solid var(--gold); border-radius:34px; box-shadow:0 0 0 4px var(--navy),0 0 0 9px var(--cc),14px 16px 0 9px rgba(0,0,0,.32); padding:0 26px 26px;}
+.sig .plate{position:relative; height:250px;}
+.sig .disc{position:absolute; left:50%; top:-46px; width:290px; height:290px; margin-left:-145px; border-radius:50%; border:6px solid var(--gold); box-shadow:0 0 0 4px var(--navy); background:repeating-conic-gradient(from 0deg,var(--cc) 0 9deg,var(--cc2) 9deg 18deg);}
+.sig.vis .disc{animation:spin 80s linear infinite;}
+.sig .fd{bottom:14px;}
+.sig .rib{position:absolute; z-index:5; top:14px; left:-14px; background:var(--pinkd,#D81B60); color:#fff; border:3px solid var(--navy); border-radius:999px; padding:2px 18px; font-family:var(--disp); font-weight:800; font-size:1rem; transform:rotate(-7deg); box-shadow:4px 4px 0 var(--navy);}
+.sig h4{font-family:'Lalezar','Baloo Da 2',sans-serif; font-weight:400; font-size:clamp(1.7rem,3.4vw,2.3rem); line-height:1.1;}
+.sig .bn{font-family:var(--disp); font-weight:800; font-size:1.15rem; color:var(--pinkd,#D81B60);}
+.sig p{margin-top:4px; font-size:1.05rem;}
+/* signature sauces */
+.saus{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:28px;}
+.sau{position:relative; padding-top:0; text-align:center; color:var(--navy);}
+.sau .bowl{position:relative; height:230px; overflow:hidden; border-radius:120px 120px 0 0; border:4px solid var(--gold); border-bottom:0; background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.7),transparent 60%),var(--cc);}
+.sau .fd{bottom:-4px; width:82%; margin-left:-41%; transform:translate3d(calc(var(--mx,0)*12px),calc(var(--my,0)*6px),0);}
+.sau.vis .food{animation-name:sauup;} @keyframes sauup{50%{transform:scale(1.035);}}
+.sau .food{transform-origin:50% 100%;}
+.sau .lb{position:relative; z-index:3; background:var(--paper); border:4px solid var(--gold); border-radius:20px; margin:-10px -6px 0; padding:9px 8px 10px; box-shadow:0 8px 0 rgba(0,0,0,.3);}
+.sau .lb b{display:block; font-family:'Lalezar','Baloo Da 2',sans-serif; font-weight:400; font-size:1.35rem; line-height:1.15;}
+.sau .lb span{font-size:.95rem; font-weight:600;}
+/* what is inside a category (popup) */
+.itrow{margin-bottom:20px;} .itrow h4{font-size:1.15rem; margin-bottom:10px;}
+.its{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:12px;}
+.its li{border:3px solid var(--navy); border-radius:16px; overflow:hidden; background:#fff; box-shadow:3px 3px 0 var(--gold);}
+.its img{width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-bottom:3px solid var(--navy);}
+.its b{display:block; padding:6px 10px 0; font-family:var(--disp); font-weight:800; font-size:1rem; line-height:1.2;} .its span{display:block; padding:0 10px 8px; font-size:.88rem;}
+/* the close button used to be cut off by the arch */
+.m-x{position:sticky; float:right; top:12px; right:auto; margin:12px 12px -54px 0; z-index:6;}
+/* hero turns a little with the mouse */
+.stage{transform-style:preserve-3d; transition:transform .3s ease-out;}
+.stage .main-logo{transform:translate(-50%,-50%) translateZ(60px) rotate(-4deg);}
+@keyframes bob{50%{transform:translate(-50%,-53%) translateZ(60px) rotate(-2deg)}}
+.stk{transform:translateZ(80px);} .badge{transform:translateZ(50px);} .stage .bub{transform:translateZ(100px);} .stage .arsk{transform:translateZ(90px) rotate(-5deg);}
+@media(max-width:900px){ .sigs{gap:24px;} .saus{grid-template-columns:repeat(2,1fr); gap:26px 24px;} }
+@media(max-width:720px){ .sigs{grid-template-columns:1fr; gap:74px;} }
+@media(max-width:980px){ .mgrid .card:last-child:nth-child(odd){grid-column:1/-1; justify-self:center; width:calc(50% - 13px);} }
+@media(max-width:600px){ .mgrid .card:last-child:nth-child(odd){width:calc(50% - 7px);} .mgrid{gap:34px 14px; margin-top:48px;} .card .art{height:124px;} .fd{bottom:12px;} .fd .gsh{height:16px; bottom:-5px;}
+  .card.ph .emo{width:32px; height:32px; font-size:18px; right:2px; bottom:2px; border-width:2px;} .card .num{left:3px; bottom:3px; font-size:.8rem; padding:0 7px; border-width:2px; box-shadow:0 0 0 2px var(--pink);}
+  .sig{padding:0 18px 20px; border-radius:28px; box-shadow:0 0 0 4px var(--navy),0 0 0 8px var(--cc),8px 12px 0 8px rgba(0,0,0,.32);} .sig .plate{height:210px;} .sig .disc{width:240px; height:240px; margin-left:-120px; top:-40px;}
+  .sau .bowl{height:170px;} .sau .lb b{font-size:1.12rem;} .sau .lb span{font-size:.86rem;} .its{grid-template-columns:1fr 1fr;} }
+@media(max-width:345px){ .card h3{font-size:.96rem;} }
+/* phones: food drifts a little against the scroll, done by the browser itself without script */
+@supports (animation-timeline:view()){ @media (hover:none) and (prefers-reduced-motion:no-preference){
+  .card .art .fd,.sig .fd{animation:drift linear both; animation-timeline:view(); } @keyframes drift{from{translate:0 14px;} to{translate:0 -14px;}} } }
+/* the paper grain blends with the whole page; on touch screens it is laid on plainly, which is far lighter while scrolling */
+@media (hover:none){ body::before{mix-blend-mode:normal; opacity:.16;} }
+@media (prefers-reduced-motion:reduce){ .js .rv .fd{opacity:1; scale:1;} .fd,.stage{transition:none;} }
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition-duration:.01ms !important;} .js .rv{opacity:1; transform:none;} html{scroll-behavior:auto;} }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mojafi.net/#org","name":"MojaFi","alternateName":"মজাফি","url":"https://mojafi.net/","logo":"https://mojafi.net/logo.png","image":"https://mojafi.net/og-image.jpg","description":"Bangladeshi street-food brand with UAE-inspired Arabic flavours, served from 3-wheeler food carts.","slogan":"খিদা নিয়ে আয়, Taste নিয়ে যা!","telephone":"+8801846829909","sameAs":["https://www.facebook.com/MojaFi.food","https://www.instagram.com/mojafi.food","https://www.tiktok.com/@mojafi_food","https://www.youtube.com/@MojaFii","https://www.linkedin.com/company/mojafi","https://linktr.ee/MojaFi"],"contactPoint":{"@type":"ContactPoint","telephone":"+8801846829909","contactType":"customer service","availableLanguage":["bn","en"]}},{"@type":"WebSite","@id":"https://mojafi.net/#site","url":"https://mojafi.net/","name":"MojaFi","inLanguage":"bn","publisher":{"@id":"https://mojafi.net/#org"}},{"@type":"FAQPage","inLanguage":"bn","mainEntity":[{"@type":"Question","name":"আজ আপনারা কোথায় আছেন?","acceptedAnswer":{"@type":"Answer","text":"আমাদের জায়গা সবসময় এক থাকে না। প্রতিদিনের live location আমরা Linktree-তে দিই। সেখানে “ধরতে পারলে ধর! 📍” বাটনে চাপ দিলেই map খুলবে। Linktree খুলুন, তারপর বের হন।"}},{"@type":"Question","name":"সরাসরি কথা বলতে বা জিজ্ঞেস করতে চাই?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp-এ মেসেজ করুন (+880 1846-829909), অথবা Instagram আর Facebook-এ আমাদের পেজে। আমরা উত্তর দেব।"}},{"@type":"Question","name":"খাবার কি শুধু Arabic না শুধু Bangladeshi?","acceptedAnswer":{"@type":"Answer","text":"কোনোটাই না — দুটোর mix। Format modern street food, কিন্তু flavour-এ থাকে UAE আর বাংলাদেশ দুটোই।"}},{"@type":"Question","name":"সবকিছু কি আপনারা নিজেরা বানান?","acceptedAnswer":{"@type":"Answer","text":"যা কাঁচা উপাদান থেকে বানানো সম্ভব, সেটা আমরা নিজেরাই বানাই — প্রায় ৯০%। যেমন দুধ থেকে চিজ, noodles, momo-র ডো ও ফিলিং, burger-এর bun, wrap আর egg roll-এর রুটি, sauce, মশলা mix আর সেরা মানের chicken/beef-এর sausage। রান্নায় ব্যবহার করি পাহাড়ি লবণ।"}},{"@type":"Question","name":"MojaFi কাদের জন্য?","acceptedAnswer":{"@type":"Answer","text":"Students এবং young food-lovers আমাদের প্রথম priority — affordable, bold, আর social-media-friendly।"}}]}]}</script>
@@ -921,7 +994,20 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
       <p>৩০টা random item দিয়ে confuse করব না। কয়েকটা category, কিন্তু প্রতিটা নাম নিজেই একটা reaction তৈরি করবে।</p>
       <div class="tagrib">টেস্ট দাও রোবোটিক জীবনে, চিল দাও বাংলা স্টাইলে!</div><br>
       <div class="hint">👆 কার্ডে ক্লিক করুন — ভিতরে কী আছে, আর কীভাবে hygiene মানি</div></div>
+    <h3 class="mh rv">MojaFi Signature</h3>
+    <div class="sigs">
+      <article class="sig rv" style="--cc:#FFC72C;--cc2:#FF8A1F;--d:0s"><span class="rib">⭐ Signature</span><div class="plate"><div class="disc"></div><div class="fd" style="--fw:104%"><i class="gsh"></i><img class="food" src="assets/menu/mini-fi-cut-s.webp" srcset="assets/menu/mini-fi-cut-s.webp 567w, assets/menu/mini-fi-cut.webp 1026w" sizes="(max-width:720px) 88vw, 520px" width="1026" height="380" alt="Mini-Fi Burger 🍔" loading="lazy" decoding="async" draggable="false"></div></div><h4>Mini-Fi Burger 🍔</h4><div class="bn">মিনি-ফাই বার্গার</div><p>এক বক্সে ৫টা মিনি বার্গার।</p></article>
+      <article class="sig rv" style="--cc:#FF4F8B;--cc2:#FF9FC0;--d:.1s"><span class="rib">⭐ Signature</span><div class="plate"><div class="disc"></div><div class="fd" style="--fw:68%"><i class="gsh"></i><img class="food" src="assets/menu/choto-gopon-prem-cut-s.webp" srcset="assets/menu/choto-gopon-prem-cut-s.webp 567w, assets/menu/choto-gopon-prem-cut.webp 1026w" sizes="(max-width:720px) 88vw, 520px" width="1026" height="707" alt="Choto Gopon Prem 💘" loading="lazy" decoding="async" draggable="false"></div></div><h4>Choto Gopon Prem 💘</h4><div class="bn">ছোট গোপন প্রেম K-Dog</div><p>মোজারেলা আর মিনি চিকেন সসেজের ছোট <span style="white-space:nowrap">K-Dog</span>।</p></article>
+    </div>
+    <h3 class="mh rv">পুরো মেনু</h3>
     <div class="mgrid" id="mgrid"></div>
+    <h3 class="mh rv">MojaFi Signature সস</h3>
+    <div class="saus">
+      <div class="sau rv" style="--cc:#FFC72C;--d:0s;--fl:-0s"><div class="bowl"><div class="fd"><img class="food" src="assets/menu/sweet-chili-cut-s.webp" srcset="assets/menu/sweet-chili-cut-s.webp 280w, assets/menu/sweet-chili-cut.webp 507w" sizes="(max-width:900px) 40vw, 230px" width="507" height="563" alt="Sweet Chili" loading="lazy" decoding="async" draggable="false"></div></div><div class="lb"><b>Sweet Chili</b><span>সুইট চিলি</span></div></div>
+      <div class="sau rv" style="--cc:#27D3A2;--d:.08s;--fl:-.08s"><div class="bowl"><div class="fd"><img class="food" src="assets/menu/bombai-morich-blast-cut-s.webp" srcset="assets/menu/bombai-morich-blast-cut-s.webp 313w, assets/menu/bombai-morich-blast-cut.webp 567w" sizes="(max-width:900px) 40vw, 230px" width="567" height="563" alt="Bombai Morich Blast" loading="lazy" decoding="async" draggable="false"></div></div><div class="lb"><b>Bombai Morich Blast</b><span>বোম্বাই মরিচ ব্লাস্ট</span></div></div>
+      <div class="sau rv" style="--cc:#FF4F8B;--d:.16s;--fl:-.16s"><div class="bowl"><div class="fd"><img class="food" src="assets/menu/habibi-garlic-cream-cut-s.webp" srcset="assets/menu/habibi-garlic-cream-cut-s.webp 299w, assets/menu/habibi-garlic-cream-cut.webp 541w" sizes="(max-width:900px) 40vw, 230px" width="541" height="563" alt="Habibi Garlic Cream" loading="lazy" decoding="async" draggable="false"></div></div><div class="lb"><b>Habibi Garlic Cream</b><span>হাবিবি গার্লিক ক্রিম</span></div></div>
+      <div class="sau rv" style="--cc:#5AB8FF;--d:.24s;--fl:-.24s"><div class="bowl"><div class="fd"><img class="food" src="assets/menu/smoky-bbq-cut-s.webp" srcset="assets/menu/smoky-bbq-cut-s.webp 272w, assets/menu/smoky-bbq-cut.webp 492w" sizes="(max-width:900px) 40vw, 230px" width="492" height="563" alt="Smoky BBQ" loading="lazy" decoding="async" draggable="false"></div></div><div class="lb"><b>Smoky BBQ</b><span>স্মোকি BBQ</span></div></div>
+    </div>
     <p class="menu-note rv">ছবিগুলো আপাতত reference visual — আসল MojaFi food shoot আসছে! 📸</p>
   </div>
 </section>
@@ -1097,9 +1183,11 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="modal">
-    <div class="m-top" id="mTop"><button type="button" class="m-x" id="mX" aria-label="Close">✕</button><div class="emo" id="mEmo"></div></div>
+    <button type="button" class="m-x" id="mX" aria-label="Close">✕</button>
+    <div class="m-top" id="mTop"><div class="emo" id="mEmo"></div></div>
     <div class="m-body">
       <div class="cat"><span id="mCat"></span></div><h3 id="mName">MojaFi</h3><p class="d" id="mDesc"></p>
+      <div class="itrow"><h4>😋 এর ভিতরে যা যা আছে</h4><ul class="its" id="mIts"></ul></div>
       <div class="hmrow" id="mHmRow"><h4>🤲 এতে যা আমরা নিজেরা বানাই</h4><ul id="mHm"></ul></div>
       <div class="hy"><h4>🧼 আমরা যেভাবে পরিষ্কার-পরিচ্ছন্নতা মেনে চলি</h4><ul id="mHy"></ul></div>
     </div>
@@ -1220,7 +1308,13 @@ const MENU_FIX={
  egg:{name:'Roller Koster Anda! 🎢',cat:'Egg Roll',desc:'এক কামড়েই উড়ে যাবে mood! Stick-style egg roll, spiced coating সহ।',home:['নিজেদের হাতে বানানো egg roll-এর রুটি','নিজেদের হাতে বানানো sauce','নিজেদের হাতে বানানো মশলা mix']}
 };
 menuItems.forEach(it=>{ const f=MENU_FIX[it.key]; if(f){ Object.assign(it,f); if(f.hy1) it.hygiene[1]=f.hy1; } });
-const PHOTOS={"noodles": "assets/4f6cbec725.jpg", "wrap": "assets/2df6ee8a93.jpg", "momo": "assets/c6cf1db6ef.jpg", "egg": "assets/355aa92a22.jpg", "burger": "assets/0e2ab2007e.jpg", "chicken": "assets/75510916cf.jpg", "fries": "assets/c28a103823.jpg", "rice": "assets/00c8e09feb.jpg", "cheese": "assets/514b6a1ee2.jpg"};
+const PIC=c=>'assets/menu/'+c+'.webp';
+/* the picture on each card, and every item inside it: [picture, name, Bangla name] */
+const COVER={"noodles": "classic-patakha", "wrap": "chicken-attack", "momo": "steam-stop", "egg": "classic-ride", "burger": "fire-fi", "chicken": "chicken-matrix", "fries": "regular-blast", "rice": "full-combo-boom", "cheese": "loaded-kiss"};
+const ITEMS={"noodles": [["classic-patakha", "Classic Patakha", "ক্লাসিক পটকা"], ["creamy-pasta", "Creamy Pasta", "ক্রিমি পাস্তা"]], "wrap": [["beef-attack", "Beef Attack", "বিফ অ্যাটাক"], ["chicken-attack", "Chicken Attack", "চিকেন অ্যাটাক"], ["egg-attack", "Egg Attack", "এগ অ্যাটাক"], ["loaded-attack", "Loaded Attack", "লোডেড অ্যাটাক"]], "momo": [["crispy-stop", "Crispy Stop", "ক্রিসপি স্টপ"], ["saucy-stop", "Saucy Stop", "সসি স্টপ"], ["steam-stop", "Steam Stop", "স্টিম স্টপ"]], "egg": [["classic-ride", "Classic Ride", "ক্লাসিক রাইড"], ["loaded-ride", "Loaded Ride", "লোডেড রাইড"]], "burger": [["fire-fi", "Fire-Fi Burger", "ফায়ার-ফাই বার্গার"], ["mini-fi", "Mini-Fi Burger ⭐", "মিনি-ফাই বার্গার"]], "chicken": [["chicken-matrix", "Chicken Matrix", "চিকেন ম্যাট্রিক্স"], ["loaded-matrix", "Loaded Matrix", "লোডেড ম্যাট্রিক্স"]], "fries": [["loaded-blast", "Loaded Blast", "লোডেড ব্লাস্ট"], ["regular-blast", "Regular Blast", "রেগুলার ব্লাস্ট"], ["wing-blast", "Wing Blast", "উইং ব্লাস্ট"]], "rice": [["classic-boom", "Classic Boom", "ক্লাসিক বুম"], ["full-combo-boom", "Full Combo Boom", "ফুল কম্বো বুম"]], "cheese": [["dustu-nachoos", "Dustu Nachoos", "দুষ্টু নাচোস"], ["loaded-kiss", "Loaded Kiss", "লোডেড কিস"]]};
+const KDOG=[['gopon-prem','Gopon Prem K-Dog'],['choto-gopon-prem','Choto Gopon Prem ⭐'],['ek-kamod','Ek Kamod K-Dog']];
+const CUTS={"noodles": [[760, 462], [420, 255], "96%"], "wrap": [[760, 355], [420, 196], "102%"], "momo": [[760, 412], [420, 228], "100%"], "egg": [[760, 354], [420, 196], "104%"], "burger": [[659, 563], [364, 311], "64%"], "chicken": [[760, 503], [420, 278], "88%"], "fries": [[760, 469], [420, 259], "96%"], "rice": [[760, 555], [420, 306], "84%"], "cheese": [[760, 382], [420, 211], "104%"]};
+const PHOTOS=Object.fromEntries(Object.entries(COVER).map(([k,c])=>[k,'assets/menu/'+c+'-big.webp']));
 const COLORS={noodles:'#FF8A1F',wrap:'#FF4F8B',momo:'#27D3A2',egg:'#FFC72C',burger:'#5AB8FF',chicken:'#FF6B4A',fries:'#FFC72C',rice:'#B58CFF',cheese:'#FF9FC0'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
@@ -1234,7 +1328,7 @@ menuItems.forEach((it,i)=>{
   b.className='card rv'; b.type='button'; b.style.setProperty('--cc',col); b.style.setProperty('--d',((i%3)*.08)+'s');
   b.setAttribute('aria-label',nm+' — বিস্তারিত দেখুন');
   const ph=PHOTOS[it.key]; if(ph) b.classList.add('ph');
-  b.innerHTML=`<div class="art"><span class="num">#${String(i+1).padStart(2,'0')}</span>${ph?`<img src="${ph}" alt="${nm}" loading="lazy">`:''}<span class="emo">${it.emoji}</span></div><div class="cat">${it.cat}</div><h3>${it.name}</h3><span class="more">দেখুন →</span>${AR[it.key]?`<span class="ars" dir="rtl" lang="ar" aria-hidden="true">${AR[it.key]}</span>`:''}`;
+  b.innerHTML=`<div class="art"><span class="num">#${String(i+1).padStart(2,'0')}</span>${ph?`<div class="arch"></div><div class="fd" style="--fw:${CUTS[it.key][2]};--fl:-${(i*.7)%4}s"><i class="gsh"></i><img class="food" src="assets/menu/${COVER[it.key]}-cut-s.webp" srcset="assets/menu/${COVER[it.key]}-cut-s.webp ${CUTS[it.key][1][0]}w, assets/menu/${COVER[it.key]}-cut.webp ${CUTS[it.key][0][0]}w" sizes="(max-width:600px) 44vw, (max-width:980px) 46vw, 350px" width="${CUTS[it.key][0][0]}" height="${CUTS[it.key][0][1]}" alt="${nm}" loading="lazy" decoding="async" draggable="false"></div>`:''}<span class="emo">${it.emoji}</span></div><div class="cat">${it.cat}</div><h3>${it.name}</h3><span class="more">দেখুন →</span>${AR[it.key]?`<span class="ars" dir="rtl" lang="ar" aria-hidden="true">${AR[it.key]}</span>`:''}`;
   b.addEventListener('click',()=>openM(it,col,nm));
   grid.appendChild(b);
 });
@@ -1245,9 +1339,11 @@ function openM(it,col,nm){
   lastF=document.activeElement;
   const mt=$('#mTop'); mt.style.background=col; mt.classList.toggle('ph',!!PHOTOS[it.key]); const old=mt.querySelector('img'); if(old) old.remove();
   if(PHOTOS[it.key]){ const im=document.createElement('img'); im.src=PHOTOS[it.key]; im.alt=nm; mt.insertBefore(im,mt.firstChild); } $('#mEmo').textContent=it.emoji; $('#mCat').textContent=it.cat; $('#mName').textContent=it.name; $('#mDesc').textContent=it.desc;
+  $('#ov .modal').scrollTop=0;
+  $('#mIts').innerHTML=(ITEMS[it.key]||[]).map(([c,n,b])=>`<li><img src="${PIC(c)}" width="480" height="320" alt="" loading="lazy" decoding="async"><b>${n}</b><span>${b}</span></li>`).join('');
   $('#mHm').innerHTML=(it.home||[]).map(x=>`<li><span>${x}</span></li>`).join(''); $('#mHmRow').style.display=(it.home&&it.home.length)?'':'none';
   $('#mHy').innerHTML=it.hygiene.map(x=>`<li><span>${x}</span></li>`).join('');
-  $('#ov').classList.add('open'); lockScroll(true); setTimeout(()=>$('#mX').focus(),50);
+  $('#ov').classList.add('open'); lockScroll(true); [60,320].forEach(t=>setTimeout(()=>{ if($('#ov').classList.contains('open')) $('#mX').focus({preventScroll:true}); },t));
 }
 function closeM(){ if(!$('#ov').classList.contains('open')) return; $('#ov').classList.remove('open'); if(!$('#mmenu').classList.contains('open')) lockScroll(false); if(lastF){ lastF.focus(); lastF=null; } }
 $('#mX').addEventListener('click',closeM);
@@ -1304,13 +1400,13 @@ const stage=$('#stage'), HERO=stage.closest('section');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   const STK=$$('.stk').map(s=>[s.firstElementChild,+s.dataset.p]); let px=0,py=0,pq=false;
   document.addEventListener('mousemove',e=>{ px=e.clientX/innerWidth-.5; py=e.clientY/innerHeight-.5;
-    if(!pq && !HERO.classList.contains('mf-off')){ pq=true; requestAnimationFrame(()=>{ pq=false; STK.forEach(([el,p])=>{ el.style.transform=`translate(${px*p}px,${py*p}px)`; }); }); } },{passive:true});
+    if(!pq && !HERO.classList.contains('mf-off')){ pq=true; requestAnimationFrame(()=>{ pq=false; STK.forEach(([el,p])=>{ el.style.transform=`translate(${px*p}px,${py*p}px)`; }); stage.style.transform=`perspective(1100px) rotateY(${(px*9).toFixed(2)}deg) rotateX(${(-py*7).toFixed(2)}deg)`; }); } },{passive:true});
 }
 
 /* reel + counters */
-(function(){ const T=$('#reelT'); const list=menuItems.filter(i=>PHOTOS[i.key]); let h='';
-  for(let r=0;r<2;r++) list.forEach(it=>{ const nm=it.name; h+=`<div class="pol"${r?' aria-hidden="true"':''}><img src="${PHOTOS[it.key]}" alt="${r?'':nm}" loading="lazy"><b>${nm}</b></div>`; });
-  T.innerHTML=h; })();
+(function(){ const T=$('#reelT'); const rows=menuItems.map(i=>ITEMS[i.key]||[]).concat([KDOG]), list=[]; for(let n=0;n<4;n++) rows.forEach(r=>{ if(r[n]) list.push(r[n]); }); let h='';
+  for(let r=0;r<2;r++) list.forEach(([c,nm])=>{ h+=`<div class="pol"${r?' aria-hidden="true"':''}><img src="${PIC(c)}" width="480" height="320" alt="${r?'':nm}" loading="lazy" decoding="async"><b>${nm}</b></div>`; });
+  T.style.animationDuration=list.length*6.6+'s'; T.innerHTML=h; })();
 function countUp(el){ if(el.dataset.done) return; el.dataset.done=1; const to=+el.dataset.count, suf=el.dataset.suf||''; const t0=performance.now(), D=1300;
   (function f(n){ const p=Math.min(1,(n-t0)/D); el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(f); else { el.classList.add('cdone'); } })(t0); }
 onScroll();
@@ -1347,16 +1443,22 @@ rv.push(...$$('.mb'));
   document.addEventListener('click',e=>{ if(e.target.closest('input,.modal')) return; burst(e.clientX,e.clientY,e.target.closest('.main-logo,.stk,.logo')?12:5); });
 })();
 
-/* 3D tilt */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  let te=null, tq=false;
+/* 3D tilt: the card turns with the mouse, the food on it moves a little more, so it looks lifted */
+const TILT='.card,.sig,.sau,.fcard,.step,.hm,.mvc,.cnt';
+if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  let te=null, tq=false, cur=null, box=null;
+  const off=x=>{ x.classList.remove('tilting'); x.style.transform=''; x.style.removeProperty('--mx'); x.style.removeProperty('--my'); };
   function tiltFrame(){ tq=false; const e=te; if(!e||!e.target||!e.target.closest) return;
-    const c=e.target.closest('.card,.fcard,.step'), ok=!!(c&&c.classList.contains('in')), r=ok?c.getBoundingClientRect():null;
-    $$('.tilting').forEach(x=>{ if(x!==c){ x.classList.remove('tilting'); x.style.transform=''; } });
-    if(!ok) return; const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
-    c.classList.add('tilting'); c.style.transform=`perspective(700px) rotateY(${px*10}deg) rotateX(${-py*10}deg) translateY(-4px)`; }
+    const c=e.target.closest(TILT), ok=!!(c&&c.classList.contains('in'));
+    if(cur&&cur!==c){ off(cur); cur=null; }
+    if(!ok) return; if(cur!==c){ cur=c; const r=c.getBoundingClientRect(); box=[r.left+scrollX,r.top+scrollY,r.width,r.height]; }
+    const px=Math.max(-.5,Math.min(.5,(e.pageX-box[0])/box[2]-.5)), py=Math.max(-.5,Math.min(.5,(e.pageY-box[1])/box[3]-.5)), big=c.classList.contains('sig')?7:11;
+    c.classList.add('tilting'); c.style.setProperty('--mx',px.toFixed(3)); c.style.setProperty('--my',py.toFixed(3)); c.style.transform=`perspective(850px) rotateY(${(px*big).toFixed(2)}deg) rotateX(${(-py*big).toFixed(2)}deg) translateY(-5px)`; }
   document.addEventListener('mousemove',e=>{ te=e; if(!tq){ tq=true; requestAnimationFrame(tiltFrame); } },{passive:true});
 }
+/* food floats only while its card is on the screen */
+(function(){ const L=$$('.card,.sig,.sau'); if(!('IntersectionObserver' in window)){ L.forEach(e=>e.classList.add('vis')); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{rootMargin:'40px 0px'}); L.forEach(e=>io.observe(e)); })();
 
 /* cursor */
 (function(){
@@ -1370,7 +1472,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     dot.style.transform=`translate3d(${mx}px,${my}px,0)`; document.body.classList.remove('cur-out');
     if(!run){ run=true; requestAnimationFrame(loop); } },{passive:true});
   document.addEventListener('mouseout',e=>{ if(!e.relatedTarget) document.body.classList.add('cur-out'); });
-  const sel='a,button,input,.card,.stamp,.chip,.fcard,.step,.logos div';
+  const sel='a,button,input,.card,.sig,.sau,.stamp,.chip,.fcard,.step,.logos div';
   document.addEventListener('mouseover',e=>{ if(e.target.closest(sel)){ dot.classList.add('hov'); ring.classList.add('hov'); } });
   document.addEventListener('mouseout',e=>{ if(e.target.closest(sel)){ dot.classList.remove('hov'); ring.classList.remove('hov'); } });
   addEventListener('mousedown',()=>ring.classList.add('down')); addEventListener('mouseup',()=>ring.classList.remove('down'));

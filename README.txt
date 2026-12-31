@@ -53,3 +53,12 @@ CHECKS DONE ON THIS VERSION
 
 --- Nov 3 UX update ---
 * Phone-এ menu এখন ২ column (page ছোট হয়েছে, scroll কম)
+
+--- Dec 31, 2026: new menu pictures + light 3D ---
+* index.html is now the master file. Edit it directly. source/template4.html, menu_data.js, photos.json and photo_src are the
+  older Nov 3 copies and do NOT contain this update: do not run build.py over index.html.
+* New pictures: assets/menu/  <name>.webp = photo, <name>-big.webp = popup, <name>-cut.webp / -cut-s.webp = food without background.
+* Menu: which picture is on a card = COVER, what is inside a category = ITEMS (both in index.html, search "const COVER").
+* No prices, no ordering, no add-ons on the site (owner's decision).
+* standalone/index-single-file.html was rebuilt from this version, for showing without the assets folder.
+* QR code: there was none on the site. When the owner gives the new file it goes in the footer, right of the logo.
