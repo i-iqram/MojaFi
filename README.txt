@@ -61,4 +61,5 @@ CHECKS DONE ON THIS VERSION
 * Menu: which picture is on a card = COVER, what is inside a category = ITEMS (both in index.html, search "const COVER").
 * No prices, no ordering, no add-ons on the site (owner's decision).
 * standalone/index-single-file.html was rebuilt from this version, for showing without the assets folder.
-* QR code: there was none on the site. When the owner gives the new file it goes in the footer, right of the logo.
+* QR code: assets/qr-mojafi-net.webp in the footer, the approved v3 SAFE design, opens https://mojafi.net (checked with two scanners).
+* K-Dog (Gopon Prem, Ek Kamod) has its own row under the nine categories. Combo offers are left out on purpose: offers change.

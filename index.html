@@ -784,6 +784,22 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
 .sau .lb{position:relative; z-index:3; background:var(--paper); border:4px solid var(--gold); border-radius:20px; margin:-10px -6px 0; padding:9px 8px 10px; box-shadow:0 8px 0 rgba(0,0,0,.3);}
 .sau .lb b{display:block; font-family:'Lalezar','Baloo Da 2',sans-serif; font-weight:400; font-size:1.35rem; line-height:1.15;}
 .sau .lb span{font-size:.95rem; font-weight:600;}
+/* K-Dog: two items of their own, below the nine categories */
+.kds{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:56px;}
+.kd{display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:8px 20px; padding:16px 20px 16px 16px;}
+.kd:hover{transform:none;}
+.kd .art{height:180px;}
+.kd h3{padding:0;} .kd .bn{font-family:var(--disp); font-weight:800; color:var(--pinkd,#D81B60); margin-top:4px;} .kd p{font-size:1rem; line-height:1.5; margin-top:4px;}
+/* footer QR */
+.qr{justify-self:end; text-align:center; background:#fff; border:6px solid var(--gold); border-radius:26px; box-shadow:0 0 0 4px var(--navy),10px 10px 0 4px var(--pink); width:216px; padding:0 0 10px; transform:rotate(1.5deg);}
+.qr img{width:100%; height:auto; border-radius:20px 20px 0 0;}
+.qr b{display:block; font-family:var(--disp); font-weight:800; font-size:1.1rem; line-height:1.2; margin-top:-8px;} .qr span{font-size:.92rem; font-weight:600;}
+@media(min-width:761px){ footer .top{grid-template-columns:auto 1fr auto;} }
+@media(min-width:761px) and (max-width:1000px){ footer .top{grid-template-columns:auto 1fr;} .qr{grid-column:1/-1; justify-self:center;} }
+@media(max-width:760px){ .qr{justify-self:center;} }
+@media(min-width:901px){ .kd::before{display:none;} }
+@media(max-width:900px){ .kd{grid-template-columns:1fr; align-content:start;} }
+@media(max-width:600px){ .kds{gap:14px; margin-top:42px;} .kd{padding:9px 9px 14px;} .kd .art{height:116px;} .kd>div:last-child{padding:0 3px;} .kd p{font-size:.9rem;} }
 /* what is inside a category (popup) */
 .itrow{margin-bottom:20px;} .itrow h4{font-size:1.15rem; margin-bottom:10px;}
 .its{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:12px;}
@@ -975,7 +991,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
 </section>
 
 <section class="cntw"><div class="wrap"><div class="counts">
-  <div class="cnt rv pop"><strong data-count="9">9</strong><span>আইটেম, প্রতিটার attitude</span></div>
+  <div class="cnt rv pop"><strong data-count="9">9</strong><span>category, প্রতিটার attitude</span></div>
   <div class="cnt rv pop" style="--d:.08s"><strong data-count="2">2</strong><span>দেশের স্বাদ, এক প্লেটে</span></div>
   <div class="cnt rv pop" style="--d:.16s"><strong data-count="4">4</strong><span>টা Food Safety training/course সম্পন্ন</span></div>
   <div class="cnt rv pop" style="--d:.24s"><strong data-count="15" data-suf="%">15%</strong><span>মুনাফার অংশ ভালো কাজে</span></div>
@@ -1001,6 +1017,11 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
     </div>
     <h3 class="mh rv">পুরো মেনু</h3>
     <div class="mgrid" id="mgrid"></div>
+    <h3 class="mh rv">K-Dog</h3>
+    <div class="kds">
+      <article class="card kd ph rv" style="--cc:#FFC72C;--d:0s;--fl:-0s"><div class="art"><div class="arch"></div><div class="fd" style="--fw:102%"><i class="gsh"></i><img class="food" src="assets/menu/gopon-prem-cut-s.webp" srcset="assets/menu/gopon-prem-cut-s.webp 420w, assets/menu/gopon-prem-cut.webp 760w" sizes="(max-width:900px) 44vw, 310px" width="760" height="394" alt="Gopon Prem K-Dog 💛" loading="lazy" decoding="async" draggable="false"></div></div><div><h3>Gopon Prem <span style="white-space:nowrap">K-Dog</span> 💛</h3><div class="bn">গোপন প্রেম K-Dog</div><p>মোজারেলা আর মিনি চিকেন সসেজের K-Dog।</p></div></article>
+      <article class="card kd ph rv" style="--cc:#5AB8FF;--d:.1s;--fl:-.1s"><div class="art"><div class="arch"></div><div class="fd" style="--fw:88%"><i class="gsh"></i><img class="food" src="assets/menu/ek-kamod-cut-s.webp" srcset="assets/menu/ek-kamod-cut-s.webp 420w, assets/menu/ek-kamod-cut.webp 760w" sizes="(max-width:900px) 44vw, 310px" width="760" height="403" alt="Ek Kamod K-Dog 😋" loading="lazy" decoding="async" draggable="false"></div></div><div><h3>Ek Kamod <span style="white-space:nowrap">K-Dog</span> 😋</h3><div class="bn">এক কামড় K-Dog</div><p>১ pc টেস্টার।</p></div></article>
+    </div>
     <h3 class="mh rv">MojaFi Signature সস</h3>
     <div class="saus">
       <div class="sau rv" style="--cc:#FFC72C;--d:0s;--fl:-0s"><div class="bowl"><div class="fd"><img class="food" src="assets/menu/sweet-chili-cut-s.webp" srcset="assets/menu/sweet-chili-cut-s.webp 280w, assets/menu/sweet-chili-cut.webp 507w" sizes="(max-width:900px) 40vw, 230px" width="507" height="563" alt="Sweet Chili" loading="lazy" decoding="async" draggable="false"></div></div><div class="lb"><b>Sweet Chili</b><span>সুইট চিলি</span></div></div>
@@ -1173,6 +1194,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
           <a href="https://linktr.ee/MojaFi" target="_blank" rel="noopener">🔗 Linktree</a>
         </div>
       </div>
+      <div class="qr rv" style="--d:.2s"><img src="assets/qr-mojafi-net.webp" width="640" height="640" alt="QR code: https://mojafi.net" loading="lazy" decoding="async"><b>Scan করো! 📱</b><span>mojafi.net</span></div>
     </div>
     <div class="fb"><span>© 2026 MojaFi. Bangladesh-based street food.</span><span>Habibi… আর একটু খাবেন? 🤏</span></div>
   </div>
