@@ -16,7 +16,7 @@ WHEN YOU GO ONLINE (cPanel > File Manager > public_html)
 
 THINGS TO CHECK BEFORE GOING LIVE
   - The top banner says "আমরা এখন রাস্তায়" (we are on the street now). Publish only when the cart is really running.
-  - Menu photos are reference visuals (a note under the menu says so). Replace with your own food photos when ready:
+  - Menu photos are reference visuals. Replace with your own food photos when ready:
     put new JPGs (1600px wide or more) in source/photo_src/ (same file names), then see "REBUILD" below.
   - Live-location buttons all open https://linktr.ee/MojaFi. To change: search index.html for  const LOC_URL=
   - Contact: WhatsApp +880 1846-829909; Instagram mojafi.food; Facebook MojaFi.food; TikTok @mojafi_food;
@@ -82,3 +82,4 @@ ROLLER KOSTER ANDA + SIGNATURE (1 Jan 2027) - JJ's QC passed
 --- Jan 1, 2027: small movements ---
 * Popup opens from the clicked card, category tabs inside it with a gliding pill, buttons lean to the mouse (computer only),
   a light sweep while a picture is loading. All of it is in index.html under "Jan 1, 2027: small movements".
+* Footer: only the QR, bigger (300 px). The line under the sauces about reference pictures is gone. Popup, tabs and the rest as above.
