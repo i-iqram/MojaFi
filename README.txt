@@ -78,3 +78,7 @@ ROLLER KOSTER ANDA + SIGNATURE (1 Jan 2027) - JJ's QC passed
   assets/menu/classic-ride(.webp / -big / -cut / -cut-s) and loaded-ride.webp, the one-file copy, and the old copies in source/.
   MojaFi Signature: Mini-Fi Burger and Choto Gopon Prem are one big banner each. Words unchanged, no price, no add-ons.
   Egg roll has no bread: "egg roll-এর রুটি" is now "egg roll" (menu pop-up, home-made card, FAQ, Google data).
+
+--- Jan 1, 2027: small movements ---
+* Popup opens from the clicked card, category tabs inside it with a gliding pill, buttons lean to the mouse (computer only),
+  a light sweep while a picture is loading. All of it is in index.html under "Jan 1, 2027: small movements".

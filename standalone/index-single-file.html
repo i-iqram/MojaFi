@@ -819,6 +819,24 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
   .sau .bowl{height:170px;} .sau .lb b{font-size:1.12rem;} .sau .lb span{font-size:.86rem;} .its{grid-template-columns:1fr 1fr;} }
 @media(max-width:345px){ .card h3{font-size:.96rem;} }
 /* phones: food drifts a little against the scroll, done by the browser itself without script */
+/* ===== Jan 1, 2027: small movements (only transform/opacity, short, and none when the phone asks for less motion) ===== */
+/* popup opens from the place that was clicked, and goes back there */
+.modal{transform:scale(.14); transition:transform .2s cubic-bezier(.5,0,.8,.5);}
+.ov.open{transition:opacity .13s, visibility 0s;} .ov.open .modal{transition:transform .34s cubic-bezier(.2,1.12,.35,1);}
+/* category tabs in the popup, with one pill that glides */
+.m-tabs{position:sticky; top:0; z-index:2; display:flex; gap:4px; margin-top:12px; padding:8px 70px 8px 16px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; background:var(--paper);}
+.m-tabs::-webkit-scrollbar{display:none;}
+.m-tabs button{position:relative; flex:none; min-height:44px; padding:4px 15px; border-radius:999px; font-family:var(--disp); font-weight:800; font-size:.95rem; color:var(--navy); white-space:nowrap;}
+.m-pill{position:absolute; left:0; top:8px; width:10px; height:44px; border:3px solid var(--navy); border-radius:999px; background:var(--yellow); transition:transform .32s cubic-bezier(.3,1.25,.4,1), width .32s cubic-bezier(.3,1.1,.4,1), background-color .32s;}
+.m-pill.now{transition:none;}
+.m-body{padding-top:12px;}
+.m-body.sw{animation:msw .22s ease-out;} @keyframes msw{from{opacity:0; transform:translateX(var(--sx,16px));}}
+/* a light sweeps over the empty place only while a picture is still on its way */
+.card .arch::after,.m-top::after,.its li::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transform:translateX(-100%); background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.8) 50%,transparent 75%); transition:opacity .3s;}
+.its li{position:relative;} .its li::after{background:linear-gradient(100deg,transparent 25%,rgba(233,181,48,.35) 50%,transparent 75%);}
+.card.sk .arch::after,.m-top.sk::after,.its li.sk::after{opacity:1; animation:skm 1.1s ease-in-out infinite;} @keyframes skm{to{transform:translateX(100%);}}
+.js .card.sk.rv.in .fd{opacity:0; scale:.55;}
+.m-top img,.its img{transition:opacity .28s;} .m-top.sk img,.its li.sk img{opacity:0;}
 @supports (animation-timeline:view()){ @media (hover:none) and (prefers-reduced-motion:no-preference){
   .card .art .fd,.sig .fd{animation:drift linear both; animation-timeline:view(); } @keyframes drift{from{translate:0 14px;} to{translate:0 -14px;}} } }
 /* the paper grain blends with the whole page; on touch screens it is laid on plainly, which is far lighter while scrolling */
@@ -1204,7 +1222,8 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
   <div class="modal">
     <button type="button" class="m-x" id="mX" aria-label="Close">✕</button>
     <div class="m-top" id="mTop"><div class="emo" id="mEmo"></div></div>
-    <div class="m-body">
+    <div class="m-tabs" id="mTabs" role="tablist" aria-label="Menu category"><i class="m-pill" id="mPill"></i></div>
+    <div class="m-body" id="mBody" role="tabpanel" aria-labelledby="mName">
       <div class="cat"><span id="mCat"></span></div><h3 id="mName">MojaFi</h3><p class="d" id="mDesc"></p>
       <div class="itrow"><h4>😋 এর ভিতরে যা যা আছে</h4><ul class="its" id="mIts"></ul></div>
       <div class="hmrow" id="mHmRow"><h4>🤲 এতে যা আমরা নিজেরা বানাই</h4><ul id="mHm"></ul></div>
@@ -1338,6 +1357,8 @@ const PHOTOS=Object.fromEntries(Object.entries(COVER).map(([k,c])=>[k,DATA['asse
 const COLORS={noodles:'#FF8A1F',wrap:'#FF4F8B',momo:'#27D3A2',egg:'#FFC72C',burger:'#5AB8FF',chicken:'#FF6B4A',fries:'#FFC72C',rice:'#B58CFF',cheese:'#FF9FC0'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
+/* skeleton: a light sweep until the picture is really there. No picture waits for it: one that is ready shows at once */
+function sk(host,img){ if(img.complete&&img.naturalWidth) return; host.classList.add('sk'); const end=()=>{ if(host.contains(img)) host.classList.remove('sk'); }; img.addEventListener('load',end,{once:true}); img.addEventListener('error',end,{once:true}); }
 /* menu render */
 const grid=$('#mgrid');
 const AR={noodles:'ملكي!',fries:'حبيبي!',rice:'يلا!',cheese:'لذيذ!'};
@@ -1349,26 +1370,43 @@ menuItems.forEach((it,i)=>{
   b.setAttribute('aria-label',nm+' — বিস্তারিত দেখুন');
   const ph=PHOTOS[it.key]; if(ph) b.classList.add('ph');
   b.innerHTML=`<div class="art"><span class="num">#${String(i+1).padStart(2,'0')}</span>${ph?`<div class="arch"></div><div class="fd" style="--fw:${CUTS[it.key][2]};--fl:-${(i*.7)%4}s"><i class="gsh"></i><img class="food" src="${DATA["assets/menu/"+COVER[it.key]+"-cut-s.webp"]}" width="${CUTS[it.key][0][0]}" height="${CUTS[it.key][0][1]}" alt="${nm}" loading="lazy" decoding="async" draggable="false"></div>`:''}<span class="emo">${it.emoji}</span></div><div class="cat">${it.cat}</div><h3>${it.name}</h3><span class="more">দেখুন →</span>${AR[it.key]?`<span class="ars" dir="rtl" lang="ar" aria-hidden="true">${AR[it.key]}</span>`:''}`;
-  b.addEventListener('click',()=>openM(it,col,nm));
-  grid.appendChild(b);
+  b.addEventListener('click',e=>openM(it,col,nm,e));
+  grid.appendChild(b); const fi=b.querySelector('.food'); if(fi) sk(b,fi);
 });
 let lastF=null;
 /* page scroll lock for the popup / phone menu (on <html>, which is what actually scrolls here) */
 function lockScroll(on){ document.documentElement.classList.toggle('lock',on); }
-function openM(it,col,nm){
-  lastF=document.activeElement;
+/* the popup grows out of the click; from the keyboard, out of the card itself */
+function fromHere(e){ const m=$('#ov .modal'), t=e&&e.currentTarget; if(!t) return; let x=e.clientX, y=e.clientY; if(!e.detail){ const r=t.getBoundingClientRect(); x=r.left+r.width/2; y=r.top+r.height/2; }
+  m.style.transformOrigin=(x-m.offsetLeft)+'px '+(y-m.offsetTop)+'px'; }
+const TABS=$('#mTabs'), PILL=$('#mPill');
+const nmOf=it=>it.name.replace(/\s*[^\w\s!\-,.'].*$/u,'').trim()||it.name;
+menuItems.forEach((it,i)=>{ const t=document.createElement('button'); t.type='button'; t.setAttribute('role','tab'); t.setAttribute('aria-controls','mBody'); t.textContent=it.emoji+' '+it.cat; TABS.appendChild(t);
+  t.addEventListener('click',()=>pickTab(i)); });
+const TBS=[...TABS.querySelectorAll('button')]; let tabNow=0;
+function pickTab(i){ if(i===tabNow) return; const it=menuItems[i], M=$('#ov .modal'), B=$('#mBody'), top=M.scrollTop, stick=$('#mTop').offsetTop+$('#mTop').offsetHeight+12; M.style.minHeight=M.offsetHeight+'px';
+  B.style.setProperty('--sx',(i>tabNow?16:-16)+'px'); fillM(it,COLORS[it.key]||'#FFC72C',nmOf(it)); M.scrollTop=Math.min(top,stick); pill(i,true); B.classList.remove('sw'); void B.offsetWidth; B.classList.add('sw'); }
+function pill(i,glide){ tabNow=i; const t=TBS[i]; TBS.forEach((x,n)=>{ x.setAttribute('aria-selected',n===i); x.tabIndex=n===i?0:-1; });
+  PILL.classList.toggle('now',!glide); PILL.style.width=t.offsetWidth+'px'; PILL.style.transform='translateX('+t.offsetLeft+'px)'; PILL.style.backgroundColor=COLORS[menuItems[i].key]||'#FFC72C';
+  TABS.scrollTo({left:t.offsetLeft-(TABS.clientWidth-t.offsetWidth)/2,behavior:glide&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'}); }
+TABS.addEventListener('keydown',e=>{ const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d) return; e.preventDefault(); const n=(tabNow+d+TBS.length)%TBS.length; pickTab(n); TBS[n].focus({preventScroll:true}); });
+addEventListener('resize',()=>{ if($('#ov').classList.contains('open')) pill(tabNow,false); });
+function openM(it,col,nm,e){
+  lastF=document.activeElement; const M=$('#ov .modal'); M.style.minHeight=''; $('#mBody').classList.remove('sw');
+  fillM(it,col,nm); M.scrollTop=0; fromHere(e); pill(menuItems.indexOf(it),false);
+  $('#ov').classList.add('open'); lockScroll(true); [60,320].forEach(t=>setTimeout(()=>{ if($('#ov').classList.contains('open')&&!TABS.contains(document.activeElement)) $('#mX').focus({preventScroll:true}); },t));
+}
+function fillM(it,col,nm){
   const mt=$('#mTop'); mt.style.background=col; mt.classList.toggle('ph',!!PHOTOS[it.key]); const old=mt.querySelector('img'); if(old) old.remove();
-  if(PHOTOS[it.key]){ const im=document.createElement('img'); im.src=PHOTOS[it.key]; im.alt=nm; mt.insertBefore(im,mt.firstChild); } $('#mEmo').textContent=it.emoji; $('#mCat').textContent=it.cat; $('#mName').textContent=it.name; $('#mDesc').textContent=it.desc;
-  $('#ov .modal').scrollTop=0;
-  $('#mIts').innerHTML=(ITEMS[it.key]||[]).map(([c,n,b])=>`<li><img src="${PIC(c)}" width="480" height="320" alt="" loading="lazy" decoding="async"><b>${n}</b><span>${b}</span></li>`).join('');
+  if(PHOTOS[it.key]){ const im=document.createElement('img'); im.src=PHOTOS[it.key]; im.alt=nm; mt.classList.remove('sk'); sk(mt,im); mt.insertBefore(im,mt.firstChild); } $('#mEmo').textContent=it.emoji; $('#mCat').textContent=it.cat; $('#mName').textContent=it.name; $('#mDesc').textContent=it.desc;
+  $('#mIts').innerHTML=(ITEMS[it.key]||[]).map(([c,n,b])=>`<li><img src="${PIC(c)}" width="480" height="320" alt="" loading="lazy" decoding="async"><b>${n}</b><span>${b}</span></li>`).join(''); $$('#mIts li').forEach(l=>sk(l,l.querySelector('img')));
   $('#mHm').innerHTML=(it.home||[]).map(x=>`<li><span>${x}</span></li>`).join(''); $('#mHmRow').style.display=(it.home&&it.home.length)?'':'none';
   $('#mHy').innerHTML=it.hygiene.map(x=>`<li><span>${x}</span></li>`).join('');
-  $('#ov').classList.add('open'); lockScroll(true); [60,320].forEach(t=>setTimeout(()=>{ if($('#ov').classList.contains('open')) $('#mX').focus({preventScroll:true}); },t));
 }
 function closeM(){ if(!$('#ov').classList.contains('open')) return; $('#ov').classList.remove('open'); if(!$('#mmenu').classList.contains('open')) lockScroll(false); if(lastF){ lastF.focus(); lastF=null; } }
 $('#mX').addEventListener('click',closeM);
 $('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeM(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeM(); closeMenu(); } else if(e.key==='Tab' && $('#ov').classList.contains('open')){ e.preventDefault(); $('#mX').focus(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeM(); closeMenu(); } else if(e.key==='Tab' && $('#ov').classList.contains('open')){ e.preventDefault(); (document.activeElement===$('#mX')?TBS[tabNow]:$('#mX')).focus(); } });
 
 /* mobile menu */
 const burger=$('#burger'), mm=$('#mmenu');
@@ -1450,7 +1488,7 @@ const MOODS=[
       const bg=$('#mrBig'); bg.classList.toggle('ph',!!PHOTOS[m.k]); if(PHOTOS[m.k]){ bg.textContent=''; bg.style.background=`url(${PHOTOS[m.k]}) center/cover`; } else { bg.textContent=it.emoji; bg.style.background=col; } $('#mrK').textContent='আপনার জন্য ✦ '+m.l.toUpperCase(); $('#mrN').textContent=it.name; $('#mrL').textContent=m.line;
       res.classList.remove('show'); void res.offsetWidth; res.classList.add('show'); });
     box.appendChild(b); });
-  $('#mrBtn').addEventListener('click',()=>{ if(cur) openM(cur.it,cur.col,cur.it.name); });
+  $('#mrBtn').addEventListener('click',e=>{ if(cur) openM(cur.it,cur.col,cur.it.name,e); });
 })();
 rv.push(...$$('.mb'));
 
@@ -1475,6 +1513,18 @@ if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-p
     const px=Math.max(-.5,Math.min(.5,(e.pageX-box[0])/box[2]-.5)), py=Math.max(-.5,Math.min(.5,(e.pageY-box[1])/box[3]-.5)), big=c.classList.contains('sig')?7:11;
     c.classList.add('tilting'); c.style.setProperty('--mx',px.toFixed(3)); c.style.setProperty('--my',py.toFixed(3)); c.style.transform=`perspective(850px) rotateY(${(px*big).toFixed(2)}deg) rotateX(${(-py*big).toFixed(2)}deg) translateY(-5px)`; }
   document.addEventListener('mousemove',e=>{ te=e; if(!tq){ tq=true; requestAnimationFrame(tiltFrame); } },{passive:true});
+}
+/* magnetic buttons: with a mouse only, a button near the cursor leans a few pixels to it (`translate`, so hover and press still work) */
+if('IntersectionObserver' in window && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  const near=new Map(), lim=(v,m)=>Math.max(-m,Math.min(m,v)); let x=-999,y=-999,run=false;
+  const io=new IntersectionObserver(L=>L.forEach(e=>{ const b=e.target; if(e.isIntersecting) near.set(b,[0,0]); else { near.delete(b); b.style.translate=''; } })); $$('.btn').forEach(b=>io.observe(b));
+  function pull(){ let busy=false; const W=[];
+    near.forEach((s,b)=>{ const r=b.getBoundingClientRect(), dx=x-(r.left+r.width/2-s[0]), dy=y-(r.top+r.height/2-s[1]), d=Math.hypot(Math.max(0,Math.abs(dx)-r.width/2),Math.max(0,Math.abs(dy)-r.height/2)), k=d<56?1-d/56:0, tx=lim(dx*.2,9)*k, ty=lim(dy*.32,7)*k;
+      if(Math.abs(tx-s[0])+Math.abs(ty-s[1])<.15){ if(!k&&(s[0]||s[1])){ s[0]=s[1]=0; W.push([b,'']); } return; }
+      busy=true; s[0]+=(tx-s[0])*.2; s[1]+=(ty-s[1])*.2; W.push([b,s[0].toFixed(2)+'px '+s[1].toFixed(2)+'px']); });
+    W.forEach(([b,v])=>{ b.style.translate=v; }); if(busy) requestAnimationFrame(pull); else run=false; }
+  const go=()=>{ if(!run){ run=true; requestAnimationFrame(pull); } };
+  document.addEventListener('mousemove',e=>{ x=e.clientX; y=e.clientY; go(); },{passive:true}); document.addEventListener('mouseout',e=>{ if(!e.relatedTarget){ x=y=-999; go(); } });
 }
 /* food floats only while its card is on the screen */
 (function(){ const L=$$('.card,.sig,.sau'); if(!('IntersectionObserver' in window)){ L.forEach(e=>e.classList.add('vis')); return; }
