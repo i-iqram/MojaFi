@@ -72,3 +72,8 @@ SHARP LOGO (31 Dec 2026) - waiting for JJ's approval
   og-image.jpg                               : share picture
   The hero logo no longer gets 3D scaling (it softened the edges); the stickers around it still move.
   The master vector files are NOT kept here, because this folder is public.
+
+ROLLER KOSTER ANDA + SIGNATURE (1 Jan 2027) - waiting for JJ's approval
+  New pictures from JJ: 3 egg rolls on sticks, made in the egg roll machine (not a wrap).
+  assets/menu/classic-ride(.webp / -big / -cut / -cut-s) and loaded-ride.webp, the one-file copy, and the old copies in source/.
+  MojaFi Signature: Mini-Fi Burger and Choto Gopon Prem are one big banner each. Words unchanged, no price, no add-ons.
