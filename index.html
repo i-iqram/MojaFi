@@ -1209,7 +1209,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
       </div>
       <div class="qr rv" style="--d:.2s"><img src="assets/qr-mojafi-net.webp" width="640" height="640" alt="QR code: https://mojafi.net" loading="lazy" decoding="async"></div>
     </div>
-    <div class="fb"><span>© 2026 MojaFi. Bangladesh-based street food.</span><span>Habibi… আর একটু খাবেন? 🤏</span></div>
+    <div class="fb"><span>© <span id="yr">2027</span> MojaFi. Bangladesh-based street food.</span><span>Habibi… আর একটু খাবেন? 🤏</span></div>
   </div>
 </footer>
 
@@ -1230,6 +1230,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
   </div>
 </div>
 
+<script>document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear())</script>
 <script>
 const menuItems = [
   {

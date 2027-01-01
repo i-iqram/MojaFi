@@ -998,7 +998,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
         </div>
       </div>
     </div>
-    <div class="fb"><span>© 2026 MojaFi. Bangladesh-based street food.</span><span>Habibi… আর একটু খাবেন? 🤏</span></div>
+    <div class="fb"><span>© <span id="yr">2027</span> MojaFi. Bangladesh-based street food.</span><span>Habibi… আর একটু খাবেন? 🤏</span></div>
   </div>
 </footer>
 
@@ -1016,6 +1016,7 @@ a.loc-link{min-height:44px; display:inline-flex; align-items:center;}
   </div>
 </div>
 
+<script>document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear())</script>
 <script>
 __MENU__
 const MENU_FIX={
